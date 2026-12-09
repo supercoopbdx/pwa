@@ -7,6 +7,11 @@ et ce projet adhère au [Versioning Sémantique](https://semver.org/lang/fr/).
 
 ---
 
+## [0.7.10] - 2026-12-09
+
+### Modifications
+- Réception : ordre des produits d'une commande : à valider en haut, puis anomalies, puis produits valides (alphabétique dans chaque groupe)
+
 ## [0.7.9] - 2026-12-09
 
 ### Modifications
