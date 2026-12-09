@@ -31,6 +31,20 @@ const productsWithoutBarcode = computed(() => {
   return commande.value?.allProducts.filter((p) => !p.barcode) ?? []
 })
 
+/** Ordre d'affichage : anomalies, puis produits à scanner, puis produits valides ; alphabétique dans chaque groupe */
+function receptionRank(product: ReceptionProduct): number {
+  if (!product.reception) return 1
+  return product.reception.ok ? 2 : 0
+}
+
+const sortedProducts = computed(() => {
+  return [...(commande.value?.allProducts ?? [])].sort(
+    (a, b) =>
+      receptionRank(a) - receptionRank(b) ||
+      a.name.localeCompare(b.name, 'fr', { sensitivity: 'base', numeric: true }),
+  )
+})
+
 const allHaveBarcodes = computed(() => productsWithoutBarcode.value.length === 0)
 
 onBeforeMount(async () => {
@@ -94,7 +108,7 @@ function shortUnit(unit: string): string {
 
       <ul v-if="commande && allHaveBarcodes" class="divide-y divide-gray-200 mx-auto max-h-full flex flex-col my-5">
         <li
-          v-for="product in commande.allProducts"
+          v-for="product in sortedProducts"
           :key="product.barcode"
           :class="{
             'bg-green-50':  product.reception?.ok,
