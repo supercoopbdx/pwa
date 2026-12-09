@@ -31,10 +31,10 @@ const productsWithoutBarcode = computed(() => {
   return commande.value?.allProducts.filter((p) => !p.barcode) ?? []
 })
 
-/** Ordre d'affichage : anomalies, puis produits à scanner, puis produits valides ; alphabétique dans chaque groupe */
+/** Ordre d'affichage : produits à valider, puis anomalies, puis produits valides ; alphabétique dans chaque groupe */
 function receptionRank(product: ReceptionProduct): number {
-  if (!product.reception) return 1
-  return product.reception.ok ? 2 : 0
+  if (!product.reception) return 0
+  return product.reception.ok ? 2 : 1
 }
 
 const sortedProducts = computed(() => {
