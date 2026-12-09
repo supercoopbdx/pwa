@@ -7,6 +7,11 @@ et ce projet adhère au [Versioning Sémantique](https://semver.org/lang/fr/).
 
 ---
 
+## [0.7.9] - 2026-12-09
+
+### Modifications
+- Réception : sur une commande, les produits sont triés : anomalies en haut, puis produits à scanner, puis produits valides ; ordre alphabétique dans chaque groupe
+
 ## [0.7.8] - 2026-11-17
 
 ### Ajouts
